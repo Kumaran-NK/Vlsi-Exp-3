@@ -70,6 +70,7 @@ The 2:1 MUX can be implemented using three NAND gates and one NOT gate.
 **Circuit Diagram:**
 
 ![2:1 MUX CMOS Circuit Diagram](ChatGPT%20Image%20Dec%2029%2C%202026%2C%2009_49_46%20AM.png)
+![2:1 MUX CMOS Circuit Diagram](cmos_2to1_mux_schematic.svg)
 
 **Logic implementation:**
 
