@@ -36,9 +36,9 @@ The select input determines which data input is transferred to the output.
 
 The Boolean expression of a 2:1 multiplexer is:
 
-\[
-\boxed{Y=\overline{S}D_0+SD_1}
-\]
+$$
+\boxed{Y = \overline{S}D_0 + SD_1}
+$$
 
 **Where:**
 
@@ -47,7 +47,6 @@ The Boolean expression of a 2:1 multiplexer is:
 - D0 = First data input
 - D1 = Second data input
 - S̅ = Complement of select input
-
 ## 5. Truth Table
 
 | S | D0 | D1 | Output Y |
@@ -75,26 +74,25 @@ The 2:1 MUX can be implemented using three NAND gates and one NOT gate.
 4. OR the two intermediate outputs to obtain Y.
 
 ## 7. CMOS Transistor-Level Circuit
-
 For a practical CMOS implementation, use the NAND-gate realization of the Boolean expression.
 
-\[
-Y=\overline{S}D_0+SD_1
-\]
+$$
+Y = \overline{S}D_0 + SD_1
+$$
 
 **Using De Morgan's theorem:**
 
-\[
-N_1=\overline{D_0\overline S}
-\]
+$$
+N_1 = \overline{D_0\overline{S}}
+$$
 
-\[
-N_2=\overline{D_1S}
-\]
+$$
+N_2 = \overline{D_1S}
+$$
 
-\[
-\boxed{Y=\overline{N_1N_2}}
-\]
+$$
+\boxed{Y = \overline{N_1N_2}}
+$$
 
 ### Required Transistors
 
