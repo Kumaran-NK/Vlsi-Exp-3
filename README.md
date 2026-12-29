@@ -1,5 +1,5 @@
 
-# Experiment No. 03 – Design and Implementation of 2:1 MUX Using Synopsys EDA Tools
+# Experiment No. 07 – Design and Implementation of 2:1 MUX Using Synopsys EDA Tools
 
 ## 1. Aim
 
