@@ -1,3 +1,4 @@
+
 # Experiment No. 03 – Design and Implementation of 2:1 MUX Using Synopsys EDA Tools
 
 ## 1. Aim
@@ -31,16 +32,16 @@ The select input determines which data input is connected to the output.
 
 The Boolean expression of a 2:1 multiplexer is:
 
-\[
-Y = \overline{S}A + SB
-\]
+$$
+\boxed{Y = \overline{S}A + SB}
+$$
 
 Where:
 
 - A, B = Data inputs
 - S = Select input
 - Y = Output
-- S̅ = Complement of select input
+- $\overline{S}$ = Complement of select input
 
 ## 5. Truth Table
 
@@ -62,70 +63,87 @@ Where:
 The circuit can be represented using NOT, AND and OR gates.
 
 ```text
-                 ┌─────────┐
-A ──────────────►│         │
-                 │ AND     ├─────┐
-S ── NOT ───────►│         │     │
-                 └─────────┘     │
-                                 ▼
-                              ┌──────┐
-                              │  OR  ├────► Y
-                              └──────┘
-                                 ▲
-                 ┌─────────┐     │
-B ──────────────►│         │     │
-                 │ AND     ├─────┘
-S ──────────────►│         │
-                 └─────────┘
+                  S
+                  |
+               +------+
+               | NOT  |
+               +------+
+                  |
+                 S̅
+                  |
+A --------------- AND --------+
+                               |
+                               OR -------- Y
+                               |
+B --------------- AND --------+
+                  |
+                  S
 ```
 
 ### 6.2 NAND Gate Implementation
 
-A 2:1 MUX can also be implemented using three NAND gates and one NOT gate.
+A 2:1 MUX can be implemented using three NAND gates and one NOT gate.
 
 ```text
-             ┌─────┐
-S ──────────►│ NOT │──── S̅
-             └─────┘
+             +-------+
+S ---------->|  NOT  |------ S̅
+             +-------+
 
-A ───────────────┐
-                 ▼
-              ┌─────┐
-S̅ ──────────►│ NAND│──── X1
-              └─────┘
+A ------------------+
+                    |
+                    v
+                +-------+
+S̅ ------------>| NAND  |------ X1
+                +-------+
 
-B ───────────────┐
-                 ▼
-              ┌─────┐
-S ───────────►│ NAND│──── X2
-              └─────┘
+B ------------------+
+                    |
+                    v
+                +-------+
+S -------------->| NAND  |------ X2
+                +-------+
 
-X1 ──────────────┐
-                 ▼
-              ┌─────┐
-X2 ───────────►│ NAND│──── Y
-              └─────┘
+X1 -----------------+
+                    |
+                    v
+                +-------+
+X2 ------------>| NAND  |------ Y
+                +-------+
 ```
 
-Boolean verification:
+**Boolean Verification:**
 
-\[
+First NAND gate:
+
+$$
 X_1 = \overline{A\overline{S}}
-\]
+$$
 
-\[
+Second NAND gate:
+
+$$
 X_2 = \overline{BS}
-\]
+$$
 
-\[
+Third NAND gate:
+
+$$
 Y = \overline{X_1X_2}
-\]
+$$
 
-Therefore,
+Substituting the values:
 
-\[
+$$
+Y = \overline{\overline{A\overline{S}}\cdot\overline{BS}}
+$$
+
+Applying De Morgan's theorem:
+
+$$
 \boxed{Y = \overline{S}A + SB}
-\]
+$$
+
+Therefore, the Boolean expression is verified.
 
 ### 6.3 CMOS Transistor-Level Circuit
 
@@ -133,17 +151,17 @@ The CMOS implementation consists of:
 
 **Pull-Up Network (PUN):**
 - Four PMOS transistors.
-- Provides a path from VDD to the output logic node.
+- Provides a path from VDD to the intermediate logic node.
 
 **Pull-Down Network (PDN):**
 - Four NMOS transistors.
-- Provides a path from the output logic node to GND.
+- Provides a path from the intermediate logic node to GND.
 
 **Output Stage:**
 - A CMOS inverter is connected to the intermediate logic node.
 - The inverter provides the final output Y.
 
-Transistor labels from the reference circuit:
+Transistor labels:
 
 | Network | Transistors |
 |---|---|
@@ -153,7 +171,9 @@ Transistor labels from the reference circuit:
 | Ground | GND |
 | Output | Y |
 
-The transistor-level circuit should be drawn according to the supplied CMOS reference diagram.
+### 6.4 Circuit Diagram
+
+![CMOS Circuit Diagram](images/circuit-diagram.png)
 
 ## 7. Procedure
 
@@ -190,6 +210,10 @@ The input signals are applied using pulse voltage sources (VPULSE).
 
 The simulation is performed to observe the output response for different combinations of input and select signals.
 
+### Transient Response Setup Diagram
+
+![Transient Response Setup](images/transient-setup.png)
+
 ## 9. Simulation
 
 The CMOS schematic is designed using Synopsys Custom Compiler.
@@ -208,7 +232,15 @@ The transient analysis is performed to verify the switching behaviour of the 2:1
 6. Open the waveform viewer.
 7. Observe the input and output waveforms.
 
+### Schematic of 2:1 MUX
+
+![2:1 MUX Schematic](images/mux-schematic.png)
+
 ## 10. Output – Transient Analysis
+
+![Transient Analysis Output](images/transient-output.png)
+
+### Waveform Observations
 
 The transient waveform contains four signals:
 
@@ -218,8 +250,6 @@ The transient waveform contains four signals:
 | Purple | Input B |
 | Green | Select S |
 | Yellow | Output Y |
-
-### Waveform Observations
 
 - When S = 0, output Y follows input A.
 - When S = 1, output Y follows input B.
@@ -232,9 +262,9 @@ Thus, the 2:1 Multiplexer was successfully designed and implemented using CMOS t
 
 The transient analysis waveform verified the correct operation of the circuit, and the output followed the selected input according to the Boolean expression:
 
-\[
+$$
 \boxed{Y = \overline{S}A + SB}
-\]
+$$
 
 ## 12. Important Viva Questions
 
@@ -248,9 +278,9 @@ One select line.
 
 **3. What is the Boolean expression of a 2:1 MUX?**
 
-\[
+$$
 Y = \overline{S}A + SB
-\]
+$$
 
 **4. What happens when S = 0?**
 
@@ -282,7 +312,14 @@ It is used to configure simulations and analyse circuit waveforms.
 
 ---
 
-**Experiment:** 03  
-**Title:** Design and Implementation of 2:1 MUX Using Synopsys EDA Tools  
-**Verification:** Transient Analysis  
-**Final Output:** Y = S̅A + SB
+**Experiment No.:** 03
+
+**Title:** Design and Implementation of 2:1 MUX Using Synopsys EDA Tools
+
+**Verification:** Transient Analysis
+
+**Final Boolean Expression:**
+
+$$
+\boxed{Y = \overline{S}A + SB}
+$$
