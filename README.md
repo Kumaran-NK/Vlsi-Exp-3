@@ -1,57 +1,51 @@
-# EXPERIMENT NO. 03
-# Design and Implementation of 2:1 Multiplexer using Synopsys EDA Tools
-
----
+# Experiment No. 03 – Design and Implementation of 2:1 MUX Using Synopsys EDA Tools
 
 ## 1. Aim
 
-To design and implement a 2:1 Multiplexer (MUX) using CMOS technology in Synopsys EDA tools and verify its functionality through transient simulation and waveform analysis.
+To design and implement a 2:1 Multiplexer (MUX) using CMOS technology in Synopsys EDA tools and verify its functionality through transient analysis.
 
-## 2. Software and Tools Required
+## 2. Tools Required
 
-1. **Synopsys Custom Compiler** – To design the CMOS schematic.
-2. **Synopsys PrimeWave Design Environment** – To configure simulation and analyse waveforms.
-3. **Synopsys PrimeSim HSPICE / PrimeSim** – To perform circuit simulation.
-4. **CMOS Process Design Kit (PDK)** – To provide NMOS and PMOS transistor models.
-5. Computer with a compatible Linux operating system.
+- **Synopsys Custom Compiler** – CMOS schematic design.
+- **Synopsys PrimeWave Design Environment** – Simulation setup and waveform analysis.
+- **Synopsys PrimeSim HSPICE** – Circuit simulation.
+- **Process Design Kit (PDK)** – CMOS technology library (e.g., 180 nm or 45 nm).
+- **Computer System** – Linux-based operating system with a minimum of 4 GB RAM.
 
 ## 3. Theory
 
-A multiplexer (MUX) is a combinational logic circuit that selects one input from multiple input signals and transfers the selected input to a single output line.
+A multiplexer (MUX) is a combinational logic circuit that selects one of multiple input signals and transfers the selected input to a single output line.
 
 A 2:1 multiplexer consists of:
 
-- Two data inputs (D0 and D1).
+- Two data inputs (A and B).
 - One select input (S).
 - One output (Y).
 
-The select input determines which data input is transferred to the output.
+The select input determines which data input is connected to the output.
 
-**Working Principle:**
-
-- When S = 0, input D0 is selected.
-- When S = 1, input D1 is selected.
+- When **S = 0**, input A is selected.
+- When **S = 1**, input B is selected.
 
 ## 4. Boolean Expression
 
 The Boolean expression of a 2:1 multiplexer is:
 
-$$
-\boxed{Y = \overline{S}D_0 + SD_1}
-$$
+\[
+Y = \overline{S}A + SB
+\]
 
-**Where:**
+Where:
 
-- Y = Output
+- A, B = Data inputs
 - S = Select input
-- D0 = First data input
-- D1 = Second data input
+- Y = Output
 - S̅ = Complement of select input
 
 ## 5. Truth Table
 
-| S | D0 | D1 | Output Y |
-|---|---|---|---|
+| Select (S) | Input A | Input B | Output Y |
+|:---:|:---:|:---:|:---:|
 | 0 | 0 | 0 | 0 |
 | 0 | 0 | 1 | 0 |
 | 0 | 1 | 0 | 1 |
@@ -61,173 +55,234 @@ $$
 | 1 | 1 | 0 | 0 |
 | 1 | 1 | 1 | 1 |
 
-**Observation:** When S = 0, output follows D0. When S = 1, output follows D1.
+## 6. Circuit Diagrams
 
-## 6. Logic Circuit Diagram
+### 6.1 Logic Diagram of 2:1 MUX
 
-The 2:1 MUX can be implemented using three NAND gates and one NOT gate.
-
-**Circuit Diagram:**
-
-![2:1 MUX CMOS Circuit Diagram](ChatGPT%20Image%20Dec%2029%2C%202026%2C%2009_49_46%20AM.png)
-![2:1 MUX CMOS Circuit Diagram](cmos_2to1_mux_schematic.svg)
-
-**Logic implementation:**
-
-1. Invert the select input S to obtain S̅.
-2. AND D0 with S̅.
-3. AND D1 with S.
-4. OR the two intermediate outputs to obtain Y.
-
-## 7. CMOS Transistor-Level Circuit
-
-For a practical CMOS implementation, use the NAND-gate realization of the Boolean expression.
-
-$$
-Y = \overline{S}D_0 + SD_1
-$$
-
-**Using De Morgan's theorem:**
-
-$$
-N_1 = \overline{D_0\overline{S}}
-$$
-
-$$
-N_2 = \overline{D_1S}
-$$
-
-$$
-\boxed{Y = \overline{N_1N_2}}
-$$
-
-### Required Transistors
-
-| Gate | NMOS | PMOS |
-|---|---:|---:|
-| Select inverter | 1 | 1 |
-| NAND gate 1 | 2 | 2 |
-| NAND gate 2 | 2 | 2 |
-| NAND gate 3 | 2 | 2 |
-| **Total** | **7** | **7** |
-
-### Schematic Connection Diagram
-
-Use the following connections when constructing your schematic in Synopsys Custom Compiler:
+The circuit can be represented using NOT, AND and OR gates.
 
 ```text
-                 ┌───────────┐
-        S ───────┤   NOT     ├──── S'
-                 └───────────┘
-
-        D0 ─────────┐
-                    ▼
-                 ┌───────┐
-        S' ──────┤ NAND 1├──── N1
-                 └───────┘
-
-        D1 ─────────┐
-                    ▼
-                 ┌───────┐
-        S ────────┤ NAND 2├──── N2
-                 └───────┘
-
-        N1 ─────────┐
-                    ▼
-                 ┌───────┐
-        N2 ───────┤ NAND 3├──── Y
-                 └───────┘
+                 ┌─────────┐
+A ──────────────►│         │
+                 │ AND     ├─────┐
+S ── NOT ───────►│         │     │
+                 └─────────┘     │
+                                 ▼
+                              ┌──────┐
+                              │  OR  ├────► Y
+                              └──────┘
+                                 ▲
+                 ┌─────────┐     │
+B ──────────────►│         │     │
+                 │ AND     ├─────┘
+S ──────────────►│         │
+                 └─────────┘
 ```
 
-**Important:** This is a gate-level schematic. Each NAND gate must be implemented using two PMOS and two NMOS transistors, and the inverter using one PMOS and one NMOS.
+### 6.2 NAND Gate Implementation
 
-## 8. Circuit Design Procedure
+A 2:1 MUX can also be implemented using three NAND gates and one NOT gate.
 
-### Step 1: Launch Synopsys Custom Compiler
+```text
+             ┌─────┐
+S ──────────►│ NOT │──── S̅
+             └─────┘
 
-1. Open Synopsys Custom Compiler.
-2. Create a new library.
-3. Associate the library with the available CMOS technology PDK.
-4. Create a new cell named `MUX2_1`.
-5. Select the schematic view.
+A ───────────────┐
+                 ▼
+              ┌─────┐
+S̅ ──────────►│ NAND│──── X1
+              └─────┘
 
-### Step 2: Select Components
+B ───────────────┐
+                 ▼
+              ┌─────┐
+S ───────────►│ NAND│──── X2
+              └─────┘
 
-Choose the following components from the technology library:
+X1 ──────────────┐
+                 ▼
+              ┌─────┐
+X2 ───────────►│ NAND│──── Y
+              └─────┘
+```
 
-- PMOS transistor
-- NMOS transistor
-- VDD supply
-- GND supply
-- Input voltage sources
-- Output pin
+Boolean verification:
 
-### Step 3: Design the CMOS Circuit
+\[
+X_1 = \overline{A\overline{S}}
+\]
 
-1. Construct the select inverter using one PMOS and one NMOS.
-2. Construct the first NAND gate using two PMOS and two NMOS transistors.
-3. Construct the second NAND gate using two PMOS and two NMOS transistors.
-4. Construct the third NAND gate using two PMOS and two NMOS transistors.
-5. Connect the gates according to the Boolean expression.
-6. Connect PMOS source and body terminals to VDD.
-7. Connect NMOS source and body terminals to GND.
-8. Connect the output terminal Y.
+\[
+X_2 = \overline{BS}
+\]
 
-### Step 4: Connect Input Signals
+\[
+Y = \overline{X_1X_2}
+\]
 
-Provide three input signals:
+Therefore,
 
-- D0 – First data input.
-- D1 – Second data input.
-- S – Select input.
+\[
+\boxed{Y = \overline{S}A + SB}
+\]
 
-Connect suitable DC and pulse voltage sources to the circuit.
+### 6.3 CMOS Transistor-Level Circuit
 
-### Step 5: Check the Schematic
+The CMOS implementation consists of:
 
-1. Verify all transistor connections.
-2. Check VDD and GND connections.
-3. Verify input and output pins.
-4. Run schematic check and correct any errors.
+**Pull-Up Network (PUN):**
+- Four PMOS transistors.
+- Provides a path from VDD to the output logic node.
 
-## 9. Simulation Procedure
+**Pull-Down Network (PDN):**
+- Four NMOS transistors.
+- Provides a path from the output logic node to GND.
 
-1. Open Synopsys PrimeWave Design Environment.
-2. Select PrimeSim HSPICE as the simulator.
-3. Create a simulation testbench.
-4. Configure the transient analysis.
-5. Set the supply voltage according to the selected PDK.
-6. Configure the input pulse sources.
-7. Set rise time, fall time, pulse width and period.
-8. Set the simulation stop time.
-9. Select D0, D1, S and Y as waveform signals.
-10. Run the simulation.
-11. Observe and verify the output waveform.
+**Output Stage:**
+- A CMOS inverter is connected to the intermediate logic node.
+- The inverter provides the final output Y.
 
-## 10. Expected Waveform
+Transistor labels from the reference circuit:
 
-The output waveform should follow the selected input.
+| Network | Transistors |
+|---|---|
+| PMOS | P1, P2, P3, P4 |
+| NMOS | N1, N2, N3, N4 |
+| Supply | VDD |
+| Ground | GND |
+| Output | Y |
 
-| Select S | Selected Input | Expected Output |
-|---|---|---|
-| 0 | D0 | Y = D0 |
-| 1 | D1 | Y = D1 |
+The transistor-level circuit should be drawn according to the supplied CMOS reference diagram.
 
-**For example:**
+## 7. Procedure
 
-- When S = 0 and D0 = 1, Y = 1.
-- When S = 0 and D0 = 0, Y = 0.
-- When S = 1 and D1 = 1, Y = 1.
-- When S = 1 and D1 = 0, Y = 0.
+1. Open the Synopsys Custom Compiler environment.
+2. Create a new design library.
+3. Associate the library with the appropriate CMOS technology PDK.
+4. Create a new schematic cell view.
+5. Select the required PMOS and NMOS transistors from the technology library.
+6. Connect the transistors to form the CMOS pull-up and pull-down networks.
+7. Connect the input terminals A, B and select signal S.
+8. Connect VDD and GND to the respective supply terminals.
+9. Connect DC voltage sources and pulse voltage sources (VPULSE) to provide the input signals.
+10. Check the schematic for errors and verify all electrical connections.
+11. Open Synopsys PrimeWave Design Environment.
+12. Select PrimeSim HSPICE as the simulator.
+13. Configure transient analysis and set the simulation parameters.
+14. Run the simulation.
+15. Observe the output waveform and verify the results using the truth table.
 
-The output should change according to the selected input after the circuit's propagation delay.
+## 8. Transient Response Setup
 
-## 11. Expected Output and Result
+Configure the transient simulation using the following signals:
 
-The simulation should demonstrate the correct operation of the 2:1 multiplexer.
+| Parameter | Description |
+|---|---|
+| Input 1 | A |
+| Input 2 | B |
+| Select | S |
+| Output | Y |
+| Analysis Type | Transient Analysis |
+| Stop Time | 600 ns |
 
-### Result
+The input signals are applied using pulse voltage sources (VPULSE).
 
-Thus, the 2:1 Multiplexer was successfully designed and implemented using CMOS technology in Synopsys EDA tools. The transient simulation results verified the correct operation of the circuit, where the output followed the selected input according to the select signal.
+The simulation is performed to observe the output response for different combinations of input and select signals.
+
+## 9. Simulation
+
+The CMOS schematic is designed using Synopsys Custom Compiler.
+
+The simulation is configured in Synopsys PrimeWave Design Environment using PrimeSim HSPICE.
+
+The transient analysis is performed to verify the switching behaviour of the 2:1 multiplexer.
+
+### Simulation Steps
+
+1. Create the CMOS schematic.
+2. Connect the input and output terminals.
+3. Configure the voltage sources.
+4. Set transient analysis parameters.
+5. Run the simulation.
+6. Open the waveform viewer.
+7. Observe the input and output waveforms.
+
+## 10. Output – Transient Analysis
+
+The transient waveform contains four signals:
+
+| Waveform | Signal |
+|---|---|
+| Red | Input A |
+| Purple | Input B |
+| Green | Select S |
+| Yellow | Output Y |
+
+### Waveform Observations
+
+- When S = 0, output Y follows input A.
+- When S = 1, output Y follows input B.
+- The output changes according to the select signal.
+- The simulated output verifies the expected multiplexer operation.
+
+## 11. Result
+
+Thus, the 2:1 Multiplexer was successfully designed and implemented using CMOS technology in Synopsys EDA tools.
+
+The transient analysis waveform verified the correct operation of the circuit, and the output followed the selected input according to the Boolean expression:
+
+\[
+\boxed{Y = \overline{S}A + SB}
+\]
+
+## 12. Important Viva Questions
+
+**1. What is a multiplexer?**
+
+A multiplexer is a combinational logic circuit that selects one input from multiple inputs and transfers it to a single output.
+
+**2. How many select lines are required for a 2:1 MUX?**
+
+One select line.
+
+**3. What is the Boolean expression of a 2:1 MUX?**
+
+\[
+Y = \overline{S}A + SB
+\]
+
+**4. What happens when S = 0?**
+
+Input A is selected.
+
+**5. What happens when S = 1?**
+
+Input B is selected.
+
+**6. What is CMOS?**
+
+CMOS stands for Complementary Metal-Oxide-Semiconductor. It uses both PMOS and NMOS transistors.
+
+**7. What is the function of PMOS?**
+
+PMOS transistors form the pull-up network and provide a connection towards VDD.
+
+**8. What is the function of NMOS?**
+
+NMOS transistors form the pull-down network and provide a connection towards GND.
+
+**9. What is transient analysis?**
+
+Transient analysis studies the time-dependent behaviour of a circuit.
+
+**10. What is the purpose of Synopsys PrimeWave?**
+
+It is used to configure simulations and analyse circuit waveforms.
 
 ---
+
+**Experiment:** 03  
+**Title:** Design and Implementation of 2:1 MUX Using Synopsys EDA Tools  
+**Verification:** Transient Analysis  
+**Final Output:** Y = S̅A + SB
