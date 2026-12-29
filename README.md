@@ -173,7 +173,7 @@ Transistor labels:
 
 ### 6.4 Circuit Diagram
 
-![CMOS Circuit Diagram](images/circuit-diagram.png)
+![CMOS Circuit Diagram](images/circuit-diagram.jpg)
 
 ## 7. Procedure
 
