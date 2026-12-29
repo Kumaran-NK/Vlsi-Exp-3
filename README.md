@@ -47,6 +47,7 @@ $$
 - D0 = First data input
 - D1 = Second data input
 - S̅ = Complement of select input
+
 ## 5. Truth Table
 
 | S | D0 | D1 | Output Y |
@@ -66,6 +67,10 @@ $$
 
 The 2:1 MUX can be implemented using three NAND gates and one NOT gate.
 
+**Circuit Diagram:**
+
+![2:1 MUX CMOS Circuit Diagram](ChatGPT%20Image%20Dec%2029%2C%202026%2C%2009_49_46%20AM.png)
+
 **Logic implementation:**
 
 1. Invert the select input S to obtain S̅.
@@ -74,6 +79,7 @@ The 2:1 MUX can be implemented using three NAND gates and one NOT gate.
 4. OR the two intermediate outputs to obtain Y.
 
 ## 7. CMOS Transistor-Level Circuit
+
 For a practical CMOS implementation, use the NAND-gate realization of the Boolean expression.
 
 $$
